@@ -219,7 +219,7 @@ img { max-width: 100%; display: block; }
 .project2-video-card figcaption { display: flex; min-height: 82px; flex-direction: column; justify-content: center; gap: 5px; padding: 16px 20px; }
 .project2-video-card figcaption span { color: var(--gold); font-size: .875rem; font-weight: 800; letter-spacing: .1em; }
 .project2-video-card figcaption strong { color: white; font-size: 1rem; font-weight: 600; }
-.project2-video-card video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #000; }
+.project2-video-card video { display: block; width: 100%; aspect-ratio: 91 / 30; object-fit: contain; background: #000; }
 .project2-video-note { grid-column: 1 / -1; margin: -5px 2px 0; color: rgba(255,255,255,.54); font-size: .78rem; letter-spacing: .015em; }
 
 .publications { background: var(--white); }
