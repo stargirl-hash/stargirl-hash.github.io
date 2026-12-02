@@ -127,11 +127,42 @@
             <div><h3>Nullmax 纽劢科技</h3><p>具身智能算法实习生</p></div>
             <time>2026.07 — 2026.08</time>
           </div>
-          <div class="experience-body">
-            <p><strong>主线工作：</strong><span>调研 VLA、World Model 与 WAM 技术路线，基于 MuJoCo / LIBERO 完成 Fast-WAM 泛化评估和失败归因，验证显式未来预测的生效边界。</span></p>
-            <p><strong>方案交付：</strong><span>基于实验结论设计并交付阶段自适应推理方案。</span></p>
+          <div class="experience-overview">
+            <p class="experience-lead">实习期间，我围绕 Fast-WAM 在未见任务上的泛化能力和显式未来预测的实际收益开展研究。工作从技术路线调研、评测框架二次开发和批量闭环实验开始，进一步落到失败阶段定位、受控对照与推理方案设计。</p>
+            <dl class="experience-metrics" aria-label="实习工作数据">
+              <div><dt>4,000+</dt><dd>闭环仿真实验</dd></div>
+              <div><dt>5/10</dt><dd>REAL 对照结果</dd></div>
+              <div><dt>0/10</dt><dd>SHAM 对照结果</dd></div>
+            </dl>
           </div>
-          <div class="tag-row"><span>VLA</span><span>World Action Model</span><span>Fast-WAM</span><span>MuJoCo</span><span>LIBERO</span></div>
+          <div class="experience-detail-grid">
+            <section>
+              <span>01 · 技术调研与问题定义</span>
+              <h4>梳理具身操作模型的技术路线</h4>
+              <p>系统调研 VLA、World Model 与 World Action Model 的建模目标、动作生成方式和推理流程，重点分析 Fast-WAM 中未来潜变量参与动作预测的机制。据此把评测问题收敛到两个层面：模型在未见任务上能否保持闭环执行能力，以及显式未来预测在哪些执行阶段能够提供有效信息。</p>
+            </section>
+            <section>
+              <span>02 · 评测框架与批量实验</span>
+              <h4>二次开发 Fast-WAM 自动化评测流程</h4>
+              <p>基于 PyTorch、MuJoCo 与 LIBERO 对开源代码进行二次开发，将模型推理、环境 rollout、指标统计和结果汇总串成可批量运行的闭环评测流程。累计完成 4,000+ 次仿真实验，覆盖基准任务、未见任务和后期失效样本，为泛化分析和后续消融提供可复现的实验数据。</p>
+            </section>
+            <section>
+              <span>03 · 泛化评估与失败归因</span>
+              <h4>从任务成功率下钻到执行阶段</h4>
+              <p>构建未见任务评测、语义对照分析与执行阶段级诊断体系，对失败轨迹按任务进程回看。分析结果将主要瓶颈定位到目标选择和精细操作阶段，并进一步观察不同阶段的失效特征，避免只用最终成功率解释模型行为。</p>
+            </section>
+            <section>
+              <span>04 · 未来信息受控消融</span>
+              <h4>验证未来潜变量的增量价值</h4>
+              <p>改造 Attention Mask 与 K/V Cache，控制未来时序信息是否参与推理。在同一 checkpoint 和冻结的后期失效样本上开展 REAL/SHAM 对照：REAL 使用真实未来信息，SHAM 使用对照信息，实验结果为 5/10 对 0/10，验证未来潜变量对后期操作具有增量价值。</p>
+            </section>
+            <section class="experience-delivery">
+              <span>05 · 方案设计与交付</span>
+              <h4>把实验结论转成阶段自适应推理方案</h4>
+              <p>围绕操作精度与推理效率的权衡，设计阶段感知未来预测路由、Video DiT 动态推理深度和 Action Chunk 自适应重规划三类技术方案。交付内容包含各方案的阶段触发条件、对照指标、仿真消融设计，以及精度与时延联合评估流程，为后续工程验证提供可直接执行的实验计划。</p>
+            </section>
+          </div>
+          <div class="tag-row"><span>VLA</span><span>World Model</span><span>World Action Model</span><span>Fast-WAM</span><span>PyTorch</span><span>MuJoCo</span><span>robosuite</span><span>LIBERO</span></div>
         </article>
       </div>
     </section>
