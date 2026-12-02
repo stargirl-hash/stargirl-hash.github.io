@@ -27,7 +27,7 @@ document.querySelectorAll('[data-open-resume]').forEach((button) => {
     if (typeof resumeDialog.showModal === 'function') {
       resumeDialog.showModal();
     } else {
-      window.open('assets/resume.pdf', '_blank', 'noopener');
+      window.open('assets/resume.pdf?v=20261202-133636', '_blank', 'noopener');
     }
   });
 });
