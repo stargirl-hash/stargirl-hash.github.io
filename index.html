@@ -135,47 +135,34 @@
                 <div><span>REAL</span><dt>5/10</dt><dd>真实未来信息</dd></div>
                 <div><span>SHAM</span><dt>0/10</dt><dd>对照未来信息</dd></div>
               </dl>
-              <p class="experience-metric-note">REAL/SHAM：选定后期失效样本，n=10/组；不代表整体任务成功率。</p>
             </div>
           </div>
 
-          <ol class="experience-storyline" aria-label="实习研发主线">
-            <li><span>研究问题</span></li>
-            <li><span>评测工程</span></li>
-            <li><span>泛化失效诊断</span></li>
-            <li><span>受控机制实验</span></li>
-            <li><span>自适应推理方案</span></li>
-          </ol>
-
-          <div class="experience-detail-grid">
-            <section class="experience-module experience-module-eval">
-              <span>研发模块 01</span>
-              <h4>自动化评测工程</h4>
-              <p class="module-summary">将 Fast-WAM 二次开发为可批量复现的闭环管线，统一模型推理、仿真执行、指标统计与结果归档。</p>
-              <div class="evaluation-evidence" aria-label="自动化评测流程">
-                <div class="evaluation-flow">
-                  <span>模型推理</span><i></i><span>仿真 Rollout</span><i></i><span>指标统计</span><i></i><span>结果归档</span>
+          <div class="experience-case-grid">
+            <div class="experience-worklog" aria-label="核心研发工作">
+              <article class="worklog-row">
+                <div class="worklog-title"><span>01</span><h4>自动化评测工程</h4></div>
+                <p>二次开发 Fast-WAM，将模型推理、仿真 Rollout、指标统计和结果归档串成自动化闭环评测流程。</p>
+                <div class="worklog-proof evaluation-pipeline" aria-label="自动化评测流程">
+                  <span>模型推理</span><i></i><span>Rollout</span><i></i><span>指标统计</span><i></i><span>结果归档</span>
                 </div>
-                <strong><b>4,000+</b> 次闭环实验</strong>
-              </div>
-            </section>
+              </article>
 
-            <section class="experience-module experience-module-diagnosis">
-              <span>研发模块 02</span>
-              <h4>泛化失效诊断</h4>
-              <p class="module-summary">结合未见任务、语义对照与失败轨迹回看，将最终成功率下钻为不同执行阶段的失效特征。</p>
-              <div class="diagnosis-evidence" aria-label="三级泛化诊断">
-                <div><strong>Task-level</strong><span>未见任务</span></div>
-                <div><strong>Context-level</strong><span>语义对照</span></div>
-                <div><strong>Stage-level</strong><span>失败轨迹</span></div>
-              </div>
-              <p class="evidence-caption">阶段证据：目标选择与精细操作呈现不同失效模式</p>
-            </section>
+              <article class="worklog-row">
+                <div class="worklog-title"><span>02</span><h4>泛化失效诊断</h4></div>
+                <p>结合未见任务、语义对照与失败轨迹回看，将最终成功率下钻为不同执行阶段的失效特征。</p>
+                <div class="worklog-proof diagnosis-levels" aria-label="三级泛化诊断">
+                  <span><b>Task-level</b>未见任务</span>
+                  <span><b>Context-level</b>语义对照</span>
+                  <span><b>Stage-level</b>失败轨迹</span>
+                </div>
+              </article>
+            </div>
 
-            <section class="experience-module experience-module-ablation">
-              <span>研发模块 03 · 重点实验</span>
-              <h4>未来信息受控消融</h4>
-              <p class="module-summary">在同一 checkpoint 与同组后期失效样本中，只改变未来信息的可用性，隔离其增量作用。</p>
+            <aside class="experience-focus" aria-labelledby="ablation-title">
+              <span>03 · CONTROLLED ABLATION</span>
+              <h4 id="ablation-title">未来信息受控消融</h4>
+              <p>同一 checkpoint、同组后期失效样本，仅改变未来信息的可用性。</p>
               <div class="intervention-row" aria-label="受控干预方法">
                 <span>Joint-WAM · Attention Mask</span>
                 <span>IDM-WAM · K/V Cache</span>
@@ -185,23 +172,14 @@
                 <b>VS.</b>
                 <div><span>SHAM</span><strong>0/10</strong><small>对照未来信息</small></div>
               </div>
-            </section>
-
-            <section class="experience-module experience-module-adaptive">
-              <span>研发模块 04</span>
-              <h4>阶段自适应推理方案</h4>
-              <p class="module-summary">将阶段诊断与受控消融结论转为三个可验证的推理控制变量，形成后续实验方案。</p>
-              <div class="adaptive-path" aria-label="阶段自适应推理路径">
-                <span>阶段信号</span><i></i>
-                <div><b>Future Routing</b><b>Adaptive Depth</b><b>Adaptive Action Chunk</b></div>
-              </div>
-            </section>
+              <p class="ablation-note">选定后期失效样本，n=10/组；该对照用于分析未来信息的作用，不代表整体任务成功率。</p>
+            </aside>
           </div>
 
           <section class="adaptive-solutions" aria-labelledby="adaptive-solutions-title">
             <div class="adaptive-solutions-heading">
-              <div><span>ADAPTIVE INFERENCE</span><h4 id="adaptive-solutions-title">阶段自适应方案</h4></div>
-              <strong>方案设计 / 待验证</strong>
+              <div><span>04 · ADAPTIVE INFERENCE</span><h4 id="adaptive-solutions-title">阶段自适应推理方案</h4></div>
+              <strong>方案设计</strong>
             </div>
             <div class="adaptive-solutions-grid">
               <article><span>ROUTING</span><h5>Future Routing</h5><p>根据执行阶段判断是否启用未来预测。</p></article>
