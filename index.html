@@ -21,56 +21,43 @@
         <span></span><span></span><span></span><span class="sr-only">打开导航</span>
       </button>
       <div class="nav-links" id="site-menu">
+        <a href="#top">首页</a>
         <a href="#about">关于</a>
         <a href="#experience">经历</a>
         <a href="#projects">项目</a>
         <a href="#publications">成果</a>
+        <a href="#skills">技能</a>
+        <a href="#contact">联系</a>
         <button class="nav-resume" type="button" data-open-resume>查看简历</button>
       </div>
     </nav>
   </header>
 
-  <main id="main">
-    <section class="hero section-pad">
-      <div class="hero-grid shell">
-        <div class="hero-copy reveal">
-          <p class="eyebrow"><span></span> 具身智能 · 强化学习 · 机器人控制</p>
-          <h1><span class="hero-name-cn">你好，我是王慧</span><em>Hui Wang</em></h1>
-          <div class="hero-details" aria-label="个人基本信息">
-            <div><span>学校</span><strong>东南大学</strong></div>
-            <div><span>所在地</span><strong>江苏 · 南京</strong></div>
-            <div><span>学位</span><strong>2028 届硕士</strong></div>
-            <div><span>MBTI</span><strong>ENFJ</strong></div>
-            <div class="detail-wide"><span>意向岗位</span><strong>具身智能算法工程师</strong></div>
-            <div class="detail-wide"><span>邮箱</span><a href="mailto:whui071@seu.edu.cn">whui071@seu.edu.cn</a></div>
-          </div>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#projects">查看研究项目</a>
-            <button class="button button-ghost" type="button" data-open-resume>在线查看简历</button>
-          </div>
-        </div>
+  <div class="site-layout">
+    <aside class="profile-sidebar" aria-label="个人资料">
+      <div class="profile-photo">
+        <img src="assets/hero-portrait.png" alt="王慧的个人照片">
+      </div>
+      <p class="profile-eyebrow">你好，我是</p>
+      <h1>王慧 <span>Hui Wang</span></h1>
+      <p class="profile-role">具身智能算法工程师</p>
+      <p class="profile-affiliation">东南大学 · 自动化学院<br>控制科学与工程硕士</p>
+      <dl class="profile-details" aria-label="个人基本信息">
+        <div><dt>所在地</dt><dd>江苏 · 南京</dd></div>
+        <div><dt>学位</dt><dd>2028 届硕士</dd></div>
+        <div><dt>MBTI</dt><dd>ENFJ</dd></div>
+        <div><dt>邮箱</dt><dd><a href="mailto:whui071@seu.edu.cn">whui071@seu.edu.cn</a></dd></div>
+      </dl>
+      <div class="profile-actions">
+        <a class="button button-primary" href="#projects">查看研究项目</a>
+        <button class="button button-ghost" type="button" data-open-resume>在线查看简历</button>
+      </div>
+      <div class="profile-keywords" aria-label="研究关键词">
+        <span>Reinforcement Learning</span><span>World Model</span><span>Robot Control</span><span>Sim-to-Real</span>
+      </div>
+    </aside>
 
-        <aside class="hero-visual reveal" aria-label="个人资料卡">
-          <div class="orbit orbit-one"></div>
-          <div class="orbit orbit-two"></div>
-          <div class="portrait-card">
-            <div class="portrait-frame">
-              <img src="assets/hero-portrait.png" alt="王慧的个人照片">
-            </div>
-          </div>
-        </aside>
-      </div>
-      <div class="hero-foot shell" aria-hidden="true">
-        <span>SCROLL TO EXPLORE</span><i></i>
-      </div>
-    </section>
-
-    <section class="ticker" aria-label="研究关键词">
-      <div class="ticker-track">
-        <span>REINFORCEMENT LEARNING</span><i></i><span>WORLD MODEL</span><i></i><span>ROBOT LOCOMOTION</span><i></i><span>SIM-TO-REAL</span><i></i><span>MODEL-BASED RL</span><i></i>
-        <span aria-hidden="true">REINFORCEMENT LEARNING</span><i></i><span aria-hidden="true">WORLD MODEL</span><i></i><span aria-hidden="true">ROBOT LOCOMOTION</span><i></i><span aria-hidden="true">SIM-TO-REAL</span><i></i><span aria-hidden="true">MODEL-BASED RL</span><i></i>
-      </div>
-    </section>
+    <main id="main" class="main-content">
 
     <section class="about section-pad" id="about">
       <div class="shell about-grid">
@@ -308,7 +295,7 @@
       </div>
     </section>
 
-    <section class="skills section-pad">
+    <section class="skills section-pad" id="skills">
       <div class="shell">
         <div class="section-heading reveal"><p class="kicker">CAPABILITIES</p><h2>专业技能</h2></div>
         <div class="skill-grid reveal">
@@ -320,7 +307,7 @@
       </div>
     </section>
 
-    <section class="contact section-pad">
+    <section class="contact section-pad" id="contact">
       <div class="shell contact-card reveal">
         <p class="kicker">CONTACT</p>
         <h2>联系方式</h2>
@@ -332,7 +319,8 @@
         <p class="contact-email">whui071@seu.edu.cn</p>
       </div>
     </section>
-  </main>
+    </main>
+  </div>
 
   <footer class="footer">
     <div class="shell"><span>© <span id="year"></span> 王慧</span><span>Robotics · Embodied AI · Control</span></div>
