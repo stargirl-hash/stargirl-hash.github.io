@@ -59,44 +59,49 @@
     <main id="main" class="main-content">
 
     <section class="about section-pad" id="about">
-      <div class="shell about-grid">
-        <div class="about-profile reveal">
-          <p class="kicker">ABOUT ME / 关于我</p>
-          <div class="id-photo">
-            <img src="assets/about-portrait-expo.jpg" alt="王慧参加世界智能制造博览会的照片">
-          </div>
-          <div class="about-profile-name"><strong>王慧</strong><span>Hui Wang</span></div>
-          <div class="award-tags" aria-label="荣誉奖项">
-            <span>国家奖学金</span>
-            <span>江苏大学博学校长奖章（专业唯一）</span>
-            <span>“西门子杯”全国一等奖</span>
-            <span>江苏省三好学生</span>
-            <span>东南大学三好研究生标兵</span>
-            <span>学业一等奖学金</span>
-          </div>
+      <div class="shell about-dialogue reveal">
+        <div class="about-dialogue-heading">
+          <p class="kicker">ABOUT ME</p>
+          <h2><span aria-hidden="true">👋</span> 关于我</h2>
         </div>
-        <div class="about-content reveal">
-          <div class="about-copy">
-            <p>我目前就读于<strong>东南大学自动化学院（保研）</strong>，攻读控制科学与工程硕士学位。本科毕业于江苏大学自动化专业，专业排名 <strong>1/185</strong>。</p>
-            <p>我的研究方向为<strong>强化学习与机器人控制</strong>。目前的主要项目涉及四足机器人鲁棒运动控制，以及人形机器人分层自主导航与全身控制。</p>
-            <p><strong>仿真工具能力：</strong>我有从仿真训练、算法评估到 ROS 系统集成和实机部署的项目经验，熟练使用 Isaac Gym、MuJoCo 等主流机器人仿真平台，能够独立完成仿真环境搭建、强化学习算法训练、仿真测试及 Sim-to-Real 迁移全流程工作。</p>
-            <p><strong>算法开发能力：</strong>熟练使用 Python、C 等编程语言及 PyTorch、TensorFlow 深度学习框架，具备开源复现、源码解读、二次开发、场景适配与工程落地调优能力，对于 CNN、GRU、Attention-based 网络有深入理解。</p>
-          </div>
-          <div class="about-facts" aria-label="研究与工程概况">
-            <div><span>研究方向</span><strong>强化学习与机器人控制</strong></div>
-            <div><span>机器人平台</span><strong>Unitree Go2 / G1</strong></div>
-            <div><span>开发环境</span><strong>PyTorch · ROS 2</strong></div>
-          </div>
-          <div class="education-list">
-            <article>
-              <time>2025.09 — 2028.06</time>
-              <div><h3>东南大学 · 硕士</h3><p>控制科学与工程 · 排名 27/226 · 三好研究生标兵</p></div>
-            </article>
-            <article>
-              <time>2021.09 — 2025.06</time>
-              <div><h3>江苏大学 · 本科</h3><p>自动化 · 排名 1/185 · 优秀毕业生</p></div>
-            </article>
-          </div>
+
+        <div class="dialogue-list">
+          <p><span class="dialogue-icon" aria-hidden="true">🎓</span><span>我目前就读于<strong>东南大学自动化学院（保研）</strong>，攻读<strong>控制科学与工程硕士</strong>学位。本科毕业于<strong>江苏大学自动化专业</strong>，专业排名 <strong>1/185</strong>。</span></p>
+          <p><span class="dialogue-icon" aria-hidden="true">🤖</span><span>我的研究方向为<strong>强化学习与机器人控制</strong>，主要项目涉及<strong>四足机器人鲁棒运动控制</strong>，以及<strong>人形机器人分层自主导航与全身控制</strong>。</span></p>
+          <p><span class="dialogue-icon" aria-hidden="true">🧪</span><span><strong>仿真工具能力：</strong>具备从仿真训练、算法评估到 ROS 系统集成和实机部署的项目经验；熟练使用 <strong>Isaac Gym、MuJoCo</strong> 等主流机器人仿真平台，能够独立完成环境搭建、强化学习训练、仿真测试及 <strong>Sim-to-Real</strong> 迁移全流程工作。</span></p>
+          <p><span class="dialogue-icon" aria-hidden="true">💻</span><span><strong>算法开发能力：</strong>熟练使用 <strong>Python、C、PyTorch、TensorFlow</strong>，具备开源复现、源码解读、二次开发、场景适配与工程落地调优能力，对 <strong>CNN、GRU、Attention-based</strong> 网络有深入理解。</span></p>
+        </div>
+
+        <div class="about-highlight">
+          <span aria-hidden="true">📣</span>
+          <p>我的意向岗位是<strong>具身智能算法工程师</strong>。如果您对我的研究或项目感兴趣，欢迎通过 <a href="mailto:whui071@seu.edu.cn">whui071@seu.edu.cn</a> 联系我。</p>
+        </div>
+
+        <div class="about-supporting">
+          <section class="about-awards" aria-labelledby="awards-title">
+            <h3 id="awards-title">🏆 荣誉奖项</h3>
+            <div class="award-tags">
+              <span>国家奖学金</span>
+              <span>江苏大学博学校长奖章（专业唯一）</span>
+              <span>“西门子杯”全国一等奖</span>
+              <span>江苏省三好学生</span>
+              <span>东南大学三好研究生标兵</span>
+              <span>学业一等奖学金</span>
+            </div>
+          </section>
+          <section class="about-education" aria-labelledby="education-title">
+            <h3 id="education-title">📚 教育经历</h3>
+            <div class="education-list">
+              <article>
+                <time>2025.09 — 2028.06</time>
+                <div><h4>东南大学 · 硕士</h4><p>控制科学与工程 · 排名 27/226 · 三好研究生标兵</p></div>
+              </article>
+              <article>
+                <time>2021.09 — 2025.06</time>
+                <div><h4>江苏大学 · 本科</h4><p>自动化 · 排名 1/185 · 优秀毕业生</p></div>
+              </article>
+            </div>
+          </section>
         </div>
       </div>
     </section>
