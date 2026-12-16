@@ -65,6 +65,65 @@ const activeSectionObserver = new IntersectionObserver((entries) => {
 
 sections.forEach((section) => activeSectionObserver.observe(section));
 
+const certificateCarousel = document.querySelector('.certificate-carousel');
+
+if (certificateCarousel) {
+  const certificateSlides = [...certificateCarousel.querySelectorAll('.certificate-slide')];
+  const certificateCurrent = document.querySelector('.certificate-current');
+  const previousButton = certificateCarousel.querySelector('.certificate-arrow-prev');
+  const nextButton = certificateCarousel.querySelector('.certificate-arrow-next');
+  let activeCertificate = 0;
+  let touchStartX = 0;
+
+  const showCertificate = (nextIndex) => {
+    const slideCount = certificateSlides.length;
+    activeCertificate = (nextIndex + slideCount) % slideCount;
+    const previousIndex = (activeCertificate - 1 + slideCount) % slideCount;
+    const nextSlideIndex = (activeCertificate + 1) % slideCount;
+
+    certificateSlides.forEach((slide, index) => {
+      slide.classList.toggle('is-active', index === activeCertificate);
+      slide.classList.toggle('is-prev', index === previousIndex);
+      slide.classList.toggle('is-next', index === nextSlideIndex);
+      slide.setAttribute('aria-hidden', String(index !== activeCertificate));
+    });
+
+    certificateCurrent.textContent = String(activeCertificate + 1);
+  };
+
+  previousButton.addEventListener('click', () => showCertificate(activeCertificate - 1));
+  nextButton.addEventListener('click', () => showCertificate(activeCertificate + 1));
+
+  certificateSlides.forEach((slide, index) => {
+    slide.addEventListener('click', () => {
+      if (index !== activeCertificate) showCertificate(index);
+    });
+  });
+
+  certificateCarousel.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      showCertificate(activeCertificate - 1);
+    }
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      showCertificate(activeCertificate + 1);
+    }
+  });
+
+  certificateCarousel.addEventListener('touchstart', (event) => {
+    touchStartX = event.changedTouches[0].clientX;
+  }, { passive: true });
+
+  certificateCarousel.addEventListener('touchend', (event) => {
+    const swipeDistance = event.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(swipeDistance) < 45) return;
+    showCertificate(activeCertificate + (swipeDistance < 0 ? 1 : -1));
+  }, { passive: true });
+
+  showCertificate(0);
+}
+
 window.addEventListener('load', () => {
   if (!window.location.hash) return;
   const target = document.querySelector(window.location.hash);
