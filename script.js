@@ -69,22 +69,33 @@ const certificateCarousel = document.querySelector('.certificate-carousel');
 
 if (certificateCarousel) {
   const certificateSlides = [...certificateCarousel.querySelectorAll('.certificate-slide')];
+  const certificateImageButtons = certificateSlides.map((slide) => slide.querySelector('.certificate-image-wrap'));
   const certificateCurrent = document.querySelector('.certificate-current');
   const previousButton = certificateCarousel.querySelector('.certificate-arrow-prev');
   const nextButton = certificateCarousel.querySelector('.certificate-arrow-next');
+  const certificatePreview = document.querySelector('#certificate-preview');
+  const previewTitle = certificatePreview.querySelector('#certificate-preview-title');
+  const previewImage = certificatePreview.querySelector('.certificate-preview-image');
   let activeCertificate = 0;
-  let touchStartX = 0;
+  let swipeStart;
 
   const showCertificate = (nextIndex) => {
     const slideCount = certificateSlides.length;
     activeCertificate = (nextIndex + slideCount) % slideCount;
     const previousIndex = (activeCertificate - 1 + slideCount) % slideCount;
     const nextSlideIndex = (activeCertificate + 1) % slideCount;
+    const moveImageFocus = certificateImageButtons.includes(document.activeElement);
 
     certificateSlides.forEach((slide, index) => {
       slide.classList.toggle('is-active', index === activeCertificate);
       slide.classList.toggle('is-prev', index === previousIndex);
       slide.classList.toggle('is-next', index === nextSlideIndex);
+      certificateImageButtons[index].tabIndex = index === activeCertificate ? 0 : -1;
+    });
+
+    certificateSlides[activeCertificate].setAttribute('aria-hidden', 'false');
+    if (moveImageFocus) certificateImageButtons[activeCertificate].focus({ preventScroll: true });
+    certificateSlides.forEach((slide, index) => {
       slide.setAttribute('aria-hidden', String(index !== activeCertificate));
     });
 
@@ -95,9 +106,25 @@ if (certificateCarousel) {
   nextButton.addEventListener('click', () => showCertificate(activeCertificate + 1));
 
   certificateSlides.forEach((slide, index) => {
-    slide.addEventListener('click', () => {
+    slide.addEventListener('click', (event) => {
       if (index !== activeCertificate) showCertificate(index);
+      const imageButton = certificateImageButtons[index];
+      if (!imageButton.contains(event.target)) return;
+
+      const image = imageButton.querySelector('img');
+      previewTitle.textContent = slide.querySelector('figcaption strong').textContent;
+      previewImage.src = image.currentSrc || image.src;
+      previewImage.alt = image.alt;
+      certificatePreview.showModal();
     });
+  });
+
+  certificatePreview.addEventListener('click', (event) => {
+    if (event.target === certificatePreview) certificatePreview.close();
+  });
+
+  certificatePreview.addEventListener('close', () => {
+    certificateImageButtons[activeCertificate].focus({ preventScroll: true });
   });
 
   certificateCarousel.addEventListener('keydown', (event) => {
@@ -112,14 +139,19 @@ if (certificateCarousel) {
   });
 
   certificateCarousel.addEventListener('touchstart', (event) => {
-    touchStartX = event.changedTouches[0].clientX;
+    swipeStart = event.touches.length === 1 ? event.changedTouches[0] : null;
   }, { passive: true });
 
   certificateCarousel.addEventListener('touchend', (event) => {
-    const swipeDistance = event.changedTouches[0].clientX - touchStartX;
-    if (Math.abs(swipeDistance) < 45) return;
-    showCertificate(activeCertificate + (swipeDistance < 0 ? 1 : -1));
-  }, { passive: true });
+    if (!swipeStart) return;
+    const touch = event.changedTouches[0];
+    const distanceX = touch.clientX - swipeStart.clientX;
+    const distanceY = touch.clientY - swipeStart.clientY;
+    swipeStart = null;
+    if (Math.abs(distanceX) < 45 || Math.abs(distanceX) <= Math.abs(distanceY)) return;
+    if (event.cancelable) event.preventDefault();
+    showCertificate(activeCertificate + (distanceX < 0 ? 1 : -1));
+  });
 
   showCertificate(0);
 }

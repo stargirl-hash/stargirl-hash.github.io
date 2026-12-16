@@ -6,7 +6,7 @@
   <meta name="description" content="王慧的个人主页——具身智能、强化学习与机器人运动控制。">
   <meta name="theme-color" content="#103729">
   <title>王慧｜具身智能与机器人控制</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=certificate-preview">
 </head>
 <body>
   <a class="skip-link" href="#main">跳转到正文</a>
@@ -106,11 +106,8 @@
 
         <section class="certificate-showcase reveal" aria-labelledby="certificates-title">
           <div class="certificate-heading">
-            <div>
-              <p class="kicker">SELECTED HONORS</p>
-              <h3 id="certificates-title">荣誉证书</h3>
-            </div>
-            <p>记录本科阶段的重要荣誉与竞赛成果</p>
+            <p class="kicker">SELECTED HONORS</p>
+            <h3 id="certificates-title">荣誉证书</h3>
           </div>
 
           <div class="certificate-carousel" role="region" aria-roledescription="轮播图" aria-label="荣誉证书翻页展示" tabindex="0">
@@ -120,21 +117,21 @@
 
             <div class="certificate-stage">
               <figure class="certificate-slide is-active" data-certificate-index="0" aria-hidden="false">
-                <div class="certificate-image-wrap">
+                <button class="certificate-image-wrap" type="button" aria-label="放大查看国家奖学金证书" aria-haspopup="dialog">
                   <img src="assets/award-national-scholarship.jpg" alt="王慧获2023至2024学年度本科生国家奖学金荣誉证书" loading="lazy">
-                </div>
+                </button>
                 <figcaption><strong>国家奖学金</strong><span>教育部 · 2024</span></figcaption>
               </figure>
               <figure class="certificate-slide is-next" data-certificate-index="1" aria-hidden="true">
-                <div class="certificate-image-wrap">
+                <button class="certificate-image-wrap" type="button" aria-label="放大查看江苏省三好学生证书" aria-haspopup="dialog" tabindex="-1">
                   <img src="assets/award-jiangsu-outstanding-student.jpg" alt="王慧获2023至2024学年度江苏省省级三好学生荣誉证书" loading="lazy">
-                </div>
+                </button>
                 <figcaption><strong>江苏省三好学生</strong><span>江苏省教育厅、共青团江苏省委 · 2024</span></figcaption>
               </figure>
               <figure class="certificate-slide is-prev" data-certificate-index="2" aria-hidden="true">
-                <div class="certificate-image-wrap">
+                <button class="certificate-image-wrap" type="button" aria-label="放大查看西门子杯全国一等奖证书" aria-haspopup="dialog" tabindex="-1">
                   <img src="assets/award-siemens-cup-first-prize.jpg" alt="王慧获2023年西门子杯中国智能制造挑战赛全国一等奖证书" loading="lazy">
-                </div>
+                </button>
                 <figcaption><strong>“西门子杯”全国一等奖</strong><span>中国智能制造挑战赛 · 2023</span></figcaption>
               </figure>
             </div>
@@ -383,6 +380,16 @@
     <iframe src="assets/resume.pdf?v=20261202-133636#view=FitH" title="王慧个人简历 PDF"></iframe>
   </dialog>
 
-  <script src="script.js"></script>
+  <dialog class="certificate-preview" id="certificate-preview" aria-labelledby="certificate-preview-title">
+    <div class="dialog-bar">
+      <strong id="certificate-preview-title">荣誉证书</strong>
+      <form method="dialog">
+        <button type="submit" autofocus aria-label="关闭证书预览">关闭</button>
+      </form>
+    </div>
+    <img class="certificate-preview-image" alt="">
+  </dialog>
+
+  <script src="script.js?v=certificate-preview"></script>
 </body>
 </html>
